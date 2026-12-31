@@ -3,8 +3,8 @@
 import sys
 from pathlib import Path
 
-if sys.version_info[:2] != (3, 12):
-    raise SystemExit("Python 3.12 is required")
+if not (3, 9) <= sys.version_info[:2] <= (3, 12):
+    raise SystemExit("Python 3.9–3.12 is required")
 
 NAME = "SmarterGameNPCs"
 SOURCE = Path(SPECPATH)

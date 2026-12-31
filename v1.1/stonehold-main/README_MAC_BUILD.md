@@ -1,15 +1,18 @@
-# Stonehold v1.1 macOS build
+# macOS build
 
-The game code is copied from v1.0. The build script and spec use Python 3.12 and resolve the source directory correctly. The included app targets Apple Silicon (arm64).
-
-Open mac/SmarterGameNPCs.app to play.
-
-To rebuild on macOS with Python 3.12 installed
+From this folder, run
 
 ```bash
-python3.12 -m venv .venv
-.venv/bin/python -m pip install pygame==2.6.1 pyinstaller==6.22.3
-PYTHON="$PWD/.venv/bin/python" bash build_mac.sh
+./build_mac.sh run
 ```
 
-The app is ad-hoc signed and has not been notarized by Apple. macOS may ask for approval when opening a downloaded copy.
+This installs build dependencies into a local virtual environment, builds
+`mac/SmarterGameNPCs.app`, and opens the game. Use `./build_mac.sh` to build
+without opening it. If executable permission was lost when extracting a ZIP,
+run `chmod +x build_mac.sh` first.
+
+An internet connection is needed for the first build. The script uses an
+installed Python 3.9–3.12 when available. Otherwise it downloads uv and a
+local Python 3.12 runtime into `.build-tools`. The build targets the
+architecture of the Python interpreter used. The app is ad-hoc signed and
+not notarized by Apple.
